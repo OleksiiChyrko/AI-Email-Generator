@@ -1,0 +1,49 @@
+.profile-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #f5f7fb;
+  padding: 24px;
+}
+
+.profile-card {
+  width: 100%;
+  max-width: 560px;
+  background: white;
+  border-radius: 24px;
+  padding: 32px;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+
+  h1 {
+    margin: 18px 0 24px;
+    font-size: 36px;
+  }
+}
+
+.profile-info {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 24px;
+
+  div {
+    display: grid;
+    gap: 6px;
+    padding: 16px;
+    border-radius: 16px;
+    background: #f8fafc;
+  }
+
+  span {
+    color: #64748b;
+    font-size: 14px;
+  }
+
+  strong {
+    color: #0f172a;
+    word-break: break-all;
+  }
+}
+
+.state {
+  color: #64748b;
+}

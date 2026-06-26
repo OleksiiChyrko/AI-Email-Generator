@@ -1,0 +1,28 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AiEmailGenerator.Api", "AiEmailGenerator.Api\AiEmailGenerator.Api.csproj", "{386A432B-6E6B-42DF-B6E8-B2A055012FBA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AiEmailGenerator.Api.Tests", "AiEmailGenerator.Api.Tests\AiEmailGenerator.Api.Tests.csproj", "{AD628354-A03E-4155-B6F2-FF55B496710E}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{386A432B-6E6B-42DF-B6E8-B2A055012FBA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{386A432B-6E6B-42DF-B6E8-B2A055012FBA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{386A432B-6E6B-42DF-B6E8-B2A055012FBA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{386A432B-6E6B-42DF-B6E8-B2A055012FBA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AD628354-A03E-4155-B6F2-FF55B496710E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AD628354-A03E-4155-B6F2-FF55B496710E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AD628354-A03E-4155-B6F2-FF55B496710E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AD628354-A03E-4155-B6F2-FF55B496710E}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

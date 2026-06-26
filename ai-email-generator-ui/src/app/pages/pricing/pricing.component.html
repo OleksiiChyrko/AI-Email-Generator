@@ -1,0 +1,50 @@
+<div class="pricing-page">
+  <app-dashboard-nav (logout)="logout()"></app-dashboard-nav>
+
+  <header class="pricing-header">
+    <h1>Simple pricing for better emails</h1>
+    <p>Start for free, upgrade when you need more power.</p>
+  </header>
+
+  <main class="pricing-grid">
+    <section class="plan-card">
+      <p class="plan-name">Free</p>
+      <h2>$0</h2>
+      <p class="description">Perfect for trying the product.</p>
+
+      <ul>
+        <li>Mock AI email generation</li>
+        <li>Basic tones</li>
+        <li>Short, medium and long emails</li>
+        <li>Profile page</li>
+      </ul>
+
+      <a routerLink="/dashboard" class="button secondary">
+        Continue for free
+      </a>
+    </section>
+
+    <section class="plan-card featured">
+      <p class="badge">Popular</p>
+      <p class="plan-name">Premium</p>
+      <h2>$9<span>/mo</span></h2>
+      <p class="description">For users who want real AI generation and advanced features.</p>
+
+      <ul>
+        <li>Real LLM provider integration</li>
+        <li>More email templates</li>
+        <li>Generation history</li>
+        <li>Priority generation</li>
+      </ul>
+
+      <button type="button" class="button" (click)="upgrade()">
+        Upgrade
+      </button>
+    </section>
+  </main>
+
+  <div class="upgrade-message" *ngIf="showUpgradeMessage">
+    <strong>Premium flow placeholder.</strong>
+    Stripe integration is intentionally skipped for MVP, but this button represents the upgrade entry point.
+  </div>
+</div>

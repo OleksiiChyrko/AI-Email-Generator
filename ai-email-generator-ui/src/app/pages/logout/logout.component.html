@@ -1,0 +1,21 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <a routerLink="/" class="auth-logo">AI Email Generator</a>
+
+    <h1>You are already logged in</h1>
+
+    <p>
+      You can continue to the dashboard or log out from the current account.
+    </p>
+
+    <div class="logout-actions">
+      <a routerLink="/dashboard" class="auth-action primary">
+        Go to dashboard
+      </a>
+
+      <button type="button" class="auth-action danger" (click)="logout()">
+        Log out
+      </button>
+    </div>
+  </div>
+</div>

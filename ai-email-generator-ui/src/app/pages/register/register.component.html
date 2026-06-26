@@ -1,0 +1,49 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <a routerLink="/" class="auth-logo">AI Email Generator</a>
+    <h1>Create account</h1>
+    <p>Start generating better emails in seconds.</p>
+
+    <form (ngSubmit)="register()">
+      <label>Email</label>
+      <input
+        type="email"
+        name="email"
+        [(ngModel)]="email"
+        placeholder="you@example.com"
+      />
+
+      <label>Password</label>
+      <input
+        type="password"
+        name="password"
+        [(ngModel)]="password"
+        placeholder="Minimum 6 characters"
+      />
+
+      <label>Confirm password</label>
+      <input
+        type="password"
+        name="confirmPassword"
+        [(ngModel)]="confirmPassword"
+        placeholder="Repeat password"
+      />
+
+      <app-error-message [message]="errorMessage"></app-error-message>
+
+      <button type="submit" [disabled]="isLoading">
+        <span *ngIf="!isLoading">Create account</span>
+
+        <span class="button-loading" *ngIf="isLoading">
+          <app-loading-spinner size="small"></app-loading-spinner>
+          Creating account...
+        </span>
+      </button>
+    </form>
+
+    <p class="switch">
+      Already have an account?
+      <a routerLink="/login">Log in</a>
+    </p>
+  </div>
+</div>

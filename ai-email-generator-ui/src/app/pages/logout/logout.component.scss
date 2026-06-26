@@ -1,0 +1,26 @@
+.logout-actions {
+  display: grid;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.auth-action {
+  width: 100%;
+  border: none;
+  border-radius: 12px;
+  padding: 13px 16px;
+  font-weight: 800;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+}
+
+.primary {
+  background: var(--color-primary);
+  color: white;
+}
+
+.danger {
+  background: var(--color-danger);
+  color: white;
+}

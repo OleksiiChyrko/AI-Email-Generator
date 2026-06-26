@@ -1,0 +1,29 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: AiEmailGenerator.Api/Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_URLS: http://+:8080
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__DefaultConnection: Data Source=/app/data/app.db
+      Jwt__Key: super-secret-development-key-change-me-please-123456789
+      Jwt__Issuer: AiEmailGenerator
+      Jwt__Audience: AiEmailGeneratorClient
+      Jwt__ExpiresInMinutes: 120
+    volumes:
+      - api-data:/app/data
+
+  frontend:
+    build:
+      context: .
+      dockerfile: ai-email-generator-ui/Dockerfile
+    ports:
+      - "4200:80"
+    depends_on:
+      - api
+
+volumes:
+  api-data:

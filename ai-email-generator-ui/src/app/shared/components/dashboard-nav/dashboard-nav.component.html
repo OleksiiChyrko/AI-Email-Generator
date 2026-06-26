@@ -1,0 +1,31 @@
+<nav class="dashboard-nav">
+
+    <a routerLink="/" class="logo">
+        AI Email Generator
+    </a>
+
+    <div class="nav-links">
+
+        <a routerLink="/dashboard">
+            Dashboard
+        </a>
+
+        <a routerLink="/pricing">
+            Pricing
+        </a>
+
+        <a routerLink="/profile">
+            Profile
+        </a>
+
+        <button
+            type="button"
+            class="logout-button"
+            (click)="logout.emit()"
+            >
+            Logout
+        </button>
+
+    </div>
+
+</nav>

@@ -1,0 +1,30 @@
+<div class="profile-page">
+  <app-dashboard-nav (logout)="logout()"></app-dashboard-nav>
+
+  <div class="profile-card">
+    <h1>Profile</h1>
+
+    <div *ngIf="isLoading" class="state">Loading profile...</div>
+
+    <app-error-message [message]="errorMessage"></app-error-message>
+
+    <div *ngIf="profile" class="profile-info">
+      <div>
+        <span>Email</span>
+        <strong>{{ profile.email }}</strong>
+      </div>
+
+      <div>
+        <span>Plan</span>
+        <strong>{{ profile.plan }}</strong>
+      </div>
+
+      <div>
+        <span>User ID</span>
+        <strong>{{ profile.id }}</strong>
+      </div>
+    </div>
+
+    <button type="button" class="logout-button" (click)="logout()">Log out</button>
+  </div>
+</div>

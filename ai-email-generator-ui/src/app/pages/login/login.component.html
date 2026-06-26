@@ -1,0 +1,37 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <a routerLink="/" class="auth-logo">AI Email Generator</a>
+    <h1>Login</h1>
+
+    <form (ngSubmit)="login()">
+      <input
+        type="email"
+        name="email"
+        [(ngModel)]="email"
+        placeholder="Email"
+      />
+
+      <input
+        type="password"
+        name="password"
+        [(ngModel)]="password"
+        placeholder="Password"
+      />
+      
+      <button type="submit" [disabled]="isLoading">
+        <span *ngIf="!isLoading">Log in</span>
+
+        <span class="button-loading" *ngIf="isLoading">
+          <app-loading-spinner size="small"></app-loading-spinner>
+          Logging in...
+        </span>
+      </button>
+    </form>
+    <div class="switch">
+      Don't have an account?
+      <a routerLink="/register">Create account</a>
+    </div>
+
+    <app-error-message [message]="errorMessage"></app-error-message>
+  </div>
+</div>

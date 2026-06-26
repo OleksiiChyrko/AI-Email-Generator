@@ -1,0 +1,116 @@
+<div class="dashboard-page">
+  <app-dashboard-nav (logout)="logout()"></app-dashboard-nav>
+
+  <header class="dashboard-header">
+    <div>
+      <p class="eyebrow">AI Email Generator</p>
+      <h1>Create better emails in seconds</h1>
+      <p class="subtitle">
+        Enter your topic, choose tone and length, then generate a ready-to-use email.
+      </p>
+    </div>
+  </header>
+
+  <main class="dashboard-grid">
+    <section class="panel">
+      <h2>Email settings</h2>
+
+      <form (ngSubmit)="generate()">
+        <label>Topic</label>
+        <textarea
+          name="topic"
+          [(ngModel)]="topic"
+          placeholder="Example: Follow up after a job interview"
+          rows="5"
+        ></textarea>
+
+        <div class="form-row">
+          <div>
+            <label>Tone</label>
+            <select name="tone" [(ngModel)]="tone">
+              <option *ngFor="let item of tones" [value]="item">
+                {{ item }}
+              </option>
+            </select>
+          </div>
+
+          <div>
+            <label>Length</label>
+            <select name="length" [(ngModel)]="length">
+              <option *ngFor="let item of lengths" [value]="item">
+                {{ item }}
+              </option>
+            </select>
+          </div>
+        </div>
+
+        <app-error-message [message]="errorMessage"></app-error-message>
+
+        <button type="submit" [disabled]="isLoading">
+          <span *ngIf="!isLoading">Generate</span>
+
+          <span class="button-loading" *ngIf="isLoading">
+            <app-loading-spinner size="small"></app-loading-spinner>
+            Generating...
+          </span>
+        </button>
+      </form>
+    </section>
+
+    <section class="panel result-panel">
+      <div class="result-header">
+        <h2>Generated email</h2>
+
+        <button
+          type="button"
+          class="secondary"
+          (click)="copyResult()"
+          [disabled]="!result"
+        >
+          Copy
+        </button>
+      </div>
+
+      <pre *ngIf="result; else emptyState">{{ result }}</pre>
+
+      <ng-template #emptyState>
+        <div class="empty-state">
+          Your generated email will appear here.
+        </div>
+      </ng-template>
+    </section>
+
+    <section class="history" *ngIf="history.length">
+      <div class="history-header">
+        <h2>Recent generations</h2>
+        <p>Your last generated emails are saved automatically.</p>
+      </div>
+
+      <div class="history-list">
+        <button
+          type="button"
+          class="history-item"
+          [class.active]="selectedHistoryId === email.id"
+          *ngFor="let email of history"
+          (click)="openHistoryItem(email)"
+        >
+          <div class="history-item-header">
+            <h3>{{ email.topic }}</h3>
+
+            <span>
+              {{ email.createdAt | date:'short' }}
+            </span>
+          </div>
+
+          <div class="history-meta">
+            {{ email.tone }} • {{ email.length }}
+          </div>
+
+          <p>
+            {{ email.content }}
+          </p>
+        </button>
+      </div>
+    </section>
+  </main>
+</div>
