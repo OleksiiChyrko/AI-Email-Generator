@@ -1,10 +1,9 @@
 # AI Email Generator
 
-![CI](https://github.com/<username>/<repo>/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/OleksiiChyrko/AI-Email-Generator/actions/workflows/ci.yml/badge.svg)
 ![.NET](https://img.shields.io/badge/.NET-9.0-purple)
 ![Angular](https://img.shields.io/badge/Angular-20-red)
 ![Docker](https://img.shields.io/badge/Docker-ready-blue)
-![License](https://img.shields.io/badge/license-MIT-green)
 
 A full-stack web application for generating AI-powered emails with JWT authentication, user profiles, email history, Docker support and automated CI.
 
